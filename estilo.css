@@ -2,8 +2,8 @@
 /* Colores de la app: LIGHT y DARK de src/components/finance-ui/palette.ts. Las manchas del fondo son las de glass.tsx. */
 :root {
   color-scheme: light;
-  --fondo: #f7f7f5; --texto: #111214; --suave: #3f4248; --cristal: rgba(255,255,255,.55); --canto: rgba(255,255,255,.95);
-  --campo: rgba(255,255,255,.7); --linea: #80848c; --separa: rgba(17,18,20,.13); --acento: #2f5bea; --sobre: #fff;
+  --fondo: #dce3f8; --texto: #111214; --suave: #3f4248; --cristal: rgba(255,255,255,.45); --canto: rgba(255,255,255,.95);
+  --campo: rgba(255,255,255,.7); --linea: #80848c; --separa: rgba(17,18,20,.13); --acento: #4169ee; --sobre: #fff;
   --marco: #14161c; --sombra: rgba(40,50,90,.16); --manchas: url(img/fondo-claro.svg);
 }
 /* El tema lo pone el script de la cabecera: claro, salvo que se haya elegido el oscuro con el botón. */

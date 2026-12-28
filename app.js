@@ -43,6 +43,8 @@ async function cargarVersiones() {
     const [ultima, ...resto] = versiones;
     const archivo = apk(ultima);
     $('version').textContent = nombre(ultima);
+    // Las versiones anteriores al cambio de nombre se instalan como Equivia.
+    if (nombre(ultima).startsWith('Equivia')) $('instalada').textContent = 'Equivia';
     $('detalle').textContent = `${fecha(ultima.published_at)} · ${Math.round(archivo.size / 1e6)} MB`;
     mostrarDescarga(archivo.browser_download_url);
     if (ultima.body?.trim()) {
@@ -68,7 +70,7 @@ async function cargarVersiones() {
 
 function mensaje() {
   const tipo = document.querySelector('[name=tipo]:checked').value;
-  const lineas = [`Equivia · ${tipo}`, '', $('texto').value.trim(), ''];
+  const lineas = [`Finount · ${tipo}`, '', $('texto').value.trim(), ''];
   if ($('usada').value.trim()) lineas.push(`Versión: ${$('usada').value.trim()}`);
   if ($('movil').value.trim()) lineas.push(`Móvil: ${$('movil').value.trim()}`);
   return lineas.join('\n').trim();
@@ -96,7 +98,7 @@ function ponerTema(tema) {
   document.documentElement.dataset.tema = tema;
   document.querySelectorAll('picture source').forEach(s => { s.media = oscuro ? 'all' : 'not all'; });
   $('pelicula').poster = `img/video-portada-${tema}.webp`;
-  document.querySelector('meta[name=theme-color]').content = oscuro ? '#0f1012' : '#f7f7f5';
+  document.querySelector('meta[name=theme-color]').content = oscuro ? '#0f1012' : '#dce3f8';
   $('tema').setAttribute('aria-label', oscuro ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro');
 }
 ponerTema(document.documentElement.dataset.tema);
