@@ -40,7 +40,7 @@ async function cargarVersiones() {
       $('detalle').textContent = 'Vuelve a abrir este enlace cuando te avisen de que ya está lista.';
       return;
     }
-    const [ultima, ...resto] = versiones;
+    const [ultima] = versiones;
     const archivo = apk(ultima);
     $('version').textContent = nombre(ultima);
     // Las versiones anteriores al cambio de nombre se instalan como Equivia.
@@ -51,15 +51,6 @@ async function cargarVersiones() {
       pintarNotas(ultima.body);
       $('novedades').hidden = false;
     }
-    for (const release of resto) {
-      const li = document.createElement('li');
-      const enlace = document.createElement('a');
-      enlace.href = apk(release).browser_download_url;
-      enlace.textContent = nombre(release);
-      li.append(enlace, ` · ${fecha(release.published_at)}`);
-      $('lista').append(li);
-    }
-    $('anteriores').hidden = !resto.length;
   } catch {
     // Sin respuesta de GitHub (o con su límite de consultas agotado) se enlaza a la página de la última versión.
     $('version').textContent = 'No se ha podido comprobar la versión';
